@@ -1,4 +1,7 @@
 @use "variables" as *;
+@mixin skill-width($level) {
+    width: $level;
+}
 
 %section-heading {
     display: flex;

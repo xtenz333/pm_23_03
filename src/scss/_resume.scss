@@ -101,10 +101,10 @@
 
 .skill__progress {
     flex: 0 0 72px;
-}
 
-.skill__progress .progress-bar {
-    width: var(--skill-level, 70%);
+    .progress-bar {
+        @include skill-width(var(--skill-level, 70%));
+    }
 }
 
 .resume-bottom {
