@@ -1,0 +1,13 @@
+@use "variables" as *;
+
+%section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 18px;
+    color: $color-ink;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+}

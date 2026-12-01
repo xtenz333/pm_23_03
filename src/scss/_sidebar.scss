@@ -1,0 +1,148 @@
+@use "variables" as *;
+@use "mixin" as *;
+
+.resume-sidebar {
+    display: flex;
+    flex-direction: column;
+    background: $color-soft;
+}
+
+.sidebar-profile {
+    padding: 54px 30px 0;
+    border-radius: 0 0  300px 300px;
+    background: $color-ink;
+    color: $color-paper;
+    text-align: center;
+}
+
+.sidebar-profile__name {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.sidebar-profile__role {
+    margin: 4px 0 0;
+    color: $color-desk;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.portrait {
+    display: grid;
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+    margin: 24px auto ;
+    place-items: center;
+    overflow: hidden;
+    border: 9px solid $color-paper;
+    border-radius: 50%;
+    outline: 9px solid $color-ink;
+    background: radial-gradient(circle at 50% 36%, $color-paper 0 28%, $color-desk 29% 100%);
+    color: $color-ink;
+
+}
+
+.portrait__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.sidebar-contact {
+    padding: 58px 34px 30px;
+    background: $color-soft;
+
+    .section-heading {
+        @extend %section-heading;
+        margin-bottom: 12px;
+    }
+}
+
+.contact-list {
+    margin: 0;
+    padding: 0;
+    color: $color-muted;
+    font-size: 13px;
+    list-style: none;
+
+    li {
+        margin: 5px 0;
+
+        a {
+            display: grid;
+            grid-template-columns: 13px minmax(0, 1fr);
+            align-items: center;
+            gap: 7px;
+        }
+    }
+}
+
+.contact-icon {
+    display: block;
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.sidebar-details {
+    flex: 1;
+    margin-inline: 20px;
+    padding: 50px 28px 30px;
+    border-radius: 50% 50% 0 0 / 20% 20% 0 0;
+    background: $color-ink;
+    color: $color-paper;
+    text-align: left;
+
+    .section-icon {
+        background: $color-paper;
+        color: $color-ink;
+    }
+
+    .section-heading {
+        @extend %section-heading;
+        justify-content: flex-start;
+        color: $color-paper;
+    }
+}
+
+.sidebar-section {
+    & + & {
+        margin-top: 30px;
+    }
+
+    .section-heading {
+        margin-bottom: 14px;
+    }
+}
+
+.sidebar-entry {
+    margin: 0 0 14px;
+    text-align: left;
+
+    h3 {
+        margin: 0 0 3px;
+        font-size: 15px;          
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    p {
+        margin: 1px 0;
+        color: $color-desk;
+        font-size: 12px;
+    }
+}
+
+
+

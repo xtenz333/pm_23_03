@@ -1,0 +1,135 @@
+@use "variables" as *;
+@use "mixin" as *;
+.resume-main {
+    padding: 68px 64px 58px;
+    background: $color-paper;
+
+    > .resume-section + .resume-section {
+        margin-top: 50px;
+    }
+}
+
+.section-heading {
+    @extend %section-heading;
+}
+
+.section-icon {
+    position: relative;
+    display: inline-grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: $color-ink;
+    color: $color-paper;
+
+    &::before,
+    &::after {
+        position: absolute;
+        display: block;
+        content: "";
+    }
+
+}
+
+.section-icon--user::before { top: 8px; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.section-icon--user::after { bottom: 7px; width: 17px; height: 9px; border-radius: 10px 10px 5px 5px; background: currentColor; }
+.section-icon--work::before { width: 17px; height: 12px; border: 2px solid currentColor; border-radius: 2px; }
+.section-icon--work::after { top: 9px; width: 8px; height: 5px; border: 2px solid currentColor; border-bottom: 0; border-radius: 3px 3px 0 0; }
+.section-icon--education::before { width: 0; height: 0; border-right: 11px solid transparent; border-bottom: 7px solid currentColor; border-left: 11px solid transparent; }
+.section-icon--education::after { top: 19px; width: 13px; height: 4px; border-radius: 50%; background: currentColor; }
+.section-icon--team::before { top: 8px; width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: -7px 4px 0 -1px currentColor, 7px 4px 0 -1px currentColor; }
+.section-icon--team::after { bottom: 7px; width: 19px; height: 8px; border-radius: 8px 8px 4px 4px; background: currentColor; }
+.section-icon--skills::before { width: 18px; height: 18px; border: 3px solid currentColor; border-radius: 50%; }
+.section-icon--skills::after { width: 3px; height: 10px; background: currentColor; box-shadow: 5px 5px 0 -1px currentColor; transform: rotate(-35deg); }
+.section-icon--language::before { width: 19px; height: 19px; border: 2px solid currentColor; border-radius: 50%; }
+.section-icon--language::after { width: 8px; height: 19px; border-right: 1px solid currentColor; border-left: 1px solid currentColor; border-radius: 50%; }
+.section-icon--hobbies::before { width: 17px; height: 17px; border: 2px solid currentColor; background: repeating-linear-gradient(45deg, currentColor 0 2px, transparent 2px 5px); }
+
+.about__text {
+    color: $color-muted;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.experience-entry {
+    margin: 0 0 24px;
+    color: $color-muted;
+}
+
+.experience-entry__heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color:  $color-ink;
+
+    h3 {
+        margin: 0;
+        text-transform: uppercase;
+    }
+
+    span {
+        flex: 0 0 auto;
+        font-weight: 700;
+    }
+}
+
+.experience-entry__company {
+    margin: 0 0 8px;
+
+}
+
+
+.skill-list {
+    display: grid;
+    grid-template-columns:auto auto;
+    gap: 14px 22px;
+    padding: 0;
+    list-style: none;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+
+}
+
+.skill__progress {
+    flex: 0 0 72px;
+}
+
+.skill__progress .progress-bar {
+    width: var(--skill-level, 70%);
+}
+
+.resume-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 60px;
+}
+
+.bullet-list {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    li {
+        margin: 6px 0;
+    }
+}
+
+.bullet-list--columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+}
+
+
